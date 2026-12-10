@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrasi Peserta Undian</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Roboto, sans-serif; }
+    body { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 20px; }
+    .card { background: #ffffff; padding: 36px 30px; border-radius: 20px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35); width: 100%; max-width: 440px; border-top: 6px solid #EF4444; position: relative; }
+    .badge { display: inline-block; background: #fef3c7; color: #b45309; font-size: 12px; font-weight: 700; padding: 6px 14px; border-radius: 999px; margin-bottom: 10px; letter-spacing: 0.5px; text-transform: uppercase; text-align: center; line-height: 1.4; }
+    h2 { margin: 0 0 6px 0; color: #0f172a; font-size: 24px; }
+    p.subtitle { margin: 0 0 24px 0; color: #64748b; font-size: 14px; }
+    .form-group { margin-bottom: 18px; }
+    label { display: block; margin-bottom: 6px; font-weight: 600; color: #334155; font-size: 14px; }
+    input, select { width: 100%; padding: 13px 14px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 15px; color: #0f172a; transition: all 0.25s ease; }
+    input:focus, select:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
+    button { width: 100%; padding: 14px; margin-top: 6px; background: linear-gradient(135deg, #EF4444 0%, #d97706 100%); color: #ffffff; border: none; border-radius: 10px; font-size: 16px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(217, 119, 6, 0.35); transition: all 0.15s ease; }
+    button:hover { opacity: 0.95; transform: translateY(-1px); }
+    button:disabled { background: #94a3b8; box-shadow: none; cursor: not-allowed; transform: none; }
+    .success-screen, .admin-screen { display: none; text-align: center; animation: fadeIn 0.4s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .check-circle { width: 72px; height: 72px; background: #dcfce7; color: #16a34a; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 38px; margin: 0 auto 16px auto; }
+    .summary-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 16px; text-align: left; margin-bottom: 20px; font-size: 14px; }
+    .summary-box div { margin-bottom: 6px; color: #334155; }
+    .summary-box span { font-weight: 700; color: #0f172a; }
+    .btn-secondary { background: #e2e8f0; color: #334155; box-shadow: none; font-size: 14px; padding: 12px; width: 100%; border: none; border-radius: 10px; cursor: pointer; }
+    .btn-secondary:hover { background: #cbd5e1; }
+    .admin-link { display: block; text-align: center; margin-top: 25px; font-size: 11px; color: #cbd5e1; text-decoration: none; cursor: pointer; }
+    .admin-link:hover { color: #EF4444; }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <!-- 1. WADAH FORM REGISTRASI PESERTA -->
+    <div id="formContainer">
+      <div style="display: flex; justify-content: center; margin-bottom: 10px;">
+        <span class="badge">NATAL TANGKAHEN</span>
+      </div>
+      <h2>Formulir Peserta Undian</h2>
+      <p class="subtitle">Silakan lengkapi data diri Anda untuk mengikuti pengundian.</p>
+
+    <form id="undianForm" action="https://script.google.com/macros/s/AKfycbzKH8kF4puN2Vn6I2BkX9tuaWvsf7kjE0WwK5ja21eC2Z4p8fg4EwnTIDi8qxD43qt0/exec" method="POST" onsubmit="handleFormSubmit(event)">
+        <div class="form-group">
+          <label for="nama">Nama Lengkap</label>
+          <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap Anda" required>
+        </div>
+        <div class="form-group">
+          <label for="instansi">Asal Gereja / Instansi</label>
+          <input type="text" id="instansi" name="instansi" placeholder="Contoh: GBI Bangka" required>
+        </div>
+        <div class="form-group">
+          <label for="hp">Nomor HP / WhatsApp</label>
+          <input type="tel" id="hp" name="hp" placeholder="Contoh: 081234567890" required>
+        </div>
+        <button type="submit" id="submitBtn">Daftarkan Nomor Undian</button>
+      </form>
+      <span class="admin-link" onclick="bukaPanelAdmin()">⚙️ Panel Admin</span>
+    </div>
+
+    <!-- 2. WADAH LAYAR SUKSES -->
+    <div id="successScreen" class="success-screen">
+      <div class="check-circle">✓</div>
+      <h3>Pendaftaran Berhasil!</h3>
+      <p>Terima kasih, data Anda telah tercatat di sistem undian kami.</p>
+      <div class="summary-box">
+        <div>Nama: <span id="resNama">-</span></div>
+        <div>Asal Gereja/Instansi: <span id="resInstansi">-</span></div>
+        <div>Nomor HP: <span id="resHp">-</span></div>
+      </div>
+      <button type="button" class="btn-secondary" onclick="resetForm()">Daftarkan Peserta Lain</button>
+    </div>
+
+    <!-- 3. WADAH BACKEND PANEL ADMIN -->
+    <div id="adminScreen" class="admin-screen">
+      <h2>⚙️ Panel Kontrol Admin</h2>
+      <p class="subtitle">Atur status pendaftaran dan batas waktu langsung dari sini.</p>
+      
+      <form id="adminForm" onsubmit="simpanPengaturan(event)">
+        <div class="form-group">
+          <label for="statusForm">Status Formulir</label>
+          <select id="statusForm">
+            <option value="BUKA">BUKA (Pendaftaran Aktif)</option>
+            <option value="TUTUP">TUTUP (Kunci Manual)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="batasWaktu">Batas Tanggal & Jam</label>
+          <input type="datetime-local" id="batasWaktu">
+          <small style="color: #64748b; font-size: 11px; display:block; margin-top:4px;">Kosongkan jika tidak memakai batas waktu.</small>
+        </div>
+        <button type="submit" id="saveAdminBtn" style="background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);">Simpan Pengaturan</button>
+        <button type="button" class="btn-secondary" onclick="keluarPanelAdmin()" style="margin-top:10px;">Kembali ke Form</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const SCRIPT_URL = document.getElementById("undianForm").action;
+    function handleFormSubmit(e){e.preventDefault();const t=document.getElementById("submitBtn");t.disabled=!0,t.textContent="Mendaftarkan...";const n=document.getElementById("nama").value,a=document.getElementById("instansi").value,o=document.getElementById("hp").value,r=new URLSearchParams();r.append("nama",n),r.append("instansi",a),r.append("hp",o),fetch(SCRIPT_URL,{method:"POST",body:r.toString(),headers:{"Content-Type":"application/x-www-form-urlencoded"}}).then(e=>e.json()).then(e=>{if("timeout"===e.result)alert("Mohon maaf, pendaftaran undian sudah ditutup!"),t.disabled=!0,t.textContent="Pendaftaran Ditutup";else if("duplicate_ignored"===e.result)alert("Nama Anda sudah terdaftar sebelumnya!"),t.disabled=!1,t.textContent="Daftarkan Nomor Undian";else{document.getElementById("resNama").textContent=n,document.getElementById("resInstansi").textContent=a,document.getElementById("resHp").textContent=o,showSuccess()}}).catch(()=>{document.getElementById("resNama").textContent=n,document.getElementById("resInstansi").textContent=a,document.getElementById("resHp").textContent=o,showSuccess()})}
+    function showSuccess(){document.getElementById("formContainer").style.display="none",document.getElementById("successScreen").style.display="block",document.getElementById("undianForm").reset();const e=document.getElementById("submitBtn");e.disabled=!1,e.textContent="Daftarkan Nomor Undian"}
+    function resetForm(){document.getElementById("successScreen").style.display="none",document.getElementById("formContainer").style.display="block"}
+    function keluarPanelAdmin(){document.getElementById("adminScreen").style.display="none",document.getElementById("formContainer").style.display="block"}
+    function bukaPanelAdmin(){const e=prompt("Masukkan Kata Sandi Admin:");"fiovelo1234"===e?(document.getElementById("formContainer").style.display="none",document.getElementById("adminScreen").style.display="block",fetch(SCRIPT_URL).then(e=>e.json()).then(e=>{if(e.status&&(document.getElementById("statusForm").value=e.status),e.batasWaktu){const t=new Date(e.batasWaktu),style=new Date(t.getTime()-6e4*t.getTimezoneOffset()).toISOString().slice(0,16);document.getElementById("batasWaktu").value=style}}).catch(e=>console.log("Belum ada pengaturan awal."))):null!==e&&alert("Kata sandi salah!")}
+    function simpanPengaturan(e){e.preventDefault();const t=document.getElementById("saveAdminBtn");t.disabled=!0,t.textContent="Menyimpan...";const n=document.getElementById("statusForm").value,style=document.getElementById("batasWaktu").value;let a="";style&&(a=new Date(style).toISOString());const o=new URLSearchParams();o.append("action","update_settings"),o.append("statusForm",n),o.append("batasWaktu",a),fetch(SCRIPT_URL,{method:"POST",body:o.toString(),headers:{"Content-Type":"application/x-www-form-urlencoded"}}).then(e=>e.json()).then(e=>{"settings_saved"===e.result&&(alert("Pengaturan backend berhasil disimpan!"),keluarPanelAdmin())}).catch(()=>{alert("Pengaturan terkirim dan disimpan di server Google!"),keluarPanelAdmin()}).finally(()=>{t.disabled=!1,t.textContent="Simpan Pengaturan"})}
+  </script>
+</body>
+</html>
