@@ -36,7 +36,7 @@
     <!-- 1. WADAH FORM REGISTRASI PESERTA -->
     <div id="formContainer">
       <div style="display: flex; justify-content: center; margin-bottom: 10px;">
-        <span class="badge">NATAL TANGKAHEN</span>
+        <span class="badge">NATAL KELUARGA BESAR IKAT 2026</span>
       </div>
       <h2>Formulir Peserta Undian</h2>
       <p class="subtitle">Silakan lengkapi data diri Anda untuk mengikuti pengundian.</p>
@@ -102,7 +102,7 @@
     function showSuccess(){document.getElementById("formContainer").style.display="none",document.getElementById("successScreen").style.display="block",document.getElementById("undianForm").reset();const e=document.getElementById("submitBtn");e.disabled=!1,e.textContent="Daftarkan Nomor Undian"}
     function resetForm(){document.getElementById("successScreen").style.display="none",document.getElementById("formContainer").style.display="block"}
     function keluarPanelAdmin(){document.getElementById("adminScreen").style.display="none",document.getElementById("formContainer").style.display="block"}
-    function bukaPanelAdmin(){const e=prompt("Masukkan Kata Sandi Admin:");"fiovelo1234"===e?(document.getElementById("formContainer").style.display="none",document.getElementById("adminScreen").style.display="block",fetch(SCRIPT_URL).then(e=>e.json()).then(e=>{if(e.status&&(document.getElementById("statusForm").value=e.status),e.batasWaktu){const t=new Date(e.batasWaktu),style=new Date(t.getTime()-6e4*t.getTimezoneOffset()).toISOString().slice(0,16);document.getElementById("batasWaktu").value=style}}).catch(e=>console.log("Belum ada pengaturan awal."))):null!==e&&alert("Kata sandi salah!")}
+    function bukaPanelAdmin(){const e=prompt("Masukkan Kata Sandi Admin:");"anakmanuk"===e?(document.getElementById("formContainer").style.display="none",document.getElementById("adminScreen").style.display="block",fetch(SCRIPT_URL).then(e=>e.json()).then(e=>{if(e.status&&(document.getElementById("statusForm").value=e.status),e.batasWaktu){const t=new Date(e.batasWaktu),style=new Date(t.getTime()-6e4*t.getTimezoneOffset()).toISOString().slice(0,16);document.getElementById("batasWaktu").value=style}}).catch(e=>console.log("Belum ada pengaturan awal."))):null!==e&&alert("Kata sandi salah!")}
     function simpanPengaturan(e){e.preventDefault();const t=document.getElementById("saveAdminBtn");t.disabled=!0,t.textContent="Menyimpan...";const n=document.getElementById("statusForm").value,style=document.getElementById("batasWaktu").value;let a="";style&&(a=new Date(style).toISOString());const o=new URLSearchParams();o.append("action","update_settings"),o.append("statusForm",n),o.append("batasWaktu",a),fetch(SCRIPT_URL,{method:"POST",body:o.toString(),headers:{"Content-Type":"application/x-www-form-urlencoded"}}).then(e=>e.json()).then(e=>{"settings_saved"===e.result&&(alert("Pengaturan backend berhasil disimpan!"),keluarPanelAdmin())}).catch(()=>{alert("Pengaturan terkirim dan disimpan di server Google!"),keluarPanelAdmin()}).finally(()=>{t.disabled=!1,t.textContent="Simpan Pengaturan"})}
   </script>
 </body>
